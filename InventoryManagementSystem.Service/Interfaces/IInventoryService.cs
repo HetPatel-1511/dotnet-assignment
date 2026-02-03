@@ -1,0 +1,10 @@
+using InventoryManagementSystem.Repository.Models;
+
+namespace InventoryManagementSystem.Service.Interfaces;
+public interface IInventoryService
+{
+    Task<List<Inventory>> GetAllAsync(); 
+    Task AddAsync(Inventory inventory);
+    Task UpdateAsync(Inventory inventory);
+    Task DeleteAsync(int id);
+}
