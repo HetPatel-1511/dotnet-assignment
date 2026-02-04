@@ -2,6 +2,7 @@ using InventoryManagementSystem.Service.Interfaces;
 using InventoryManagementSystem.Repository.Models;
 using Microsoft.AspNetCore.Mvc;
 
+
 public class InventoryController : Controller
 {
     private readonly IInventoryService _service;
@@ -22,6 +23,12 @@ public class InventoryController : Controller
         return View();
     }
 
+    public async Task<IActionResult> Edit(int id)
+    {
+        var item = await _service.GetByIdAsync(id);
+        return View(item);
+    }
+
     [HttpPost]
     public async Task<IActionResult> Create(Inventory inventory)
     {
@@ -36,6 +43,13 @@ public class InventoryController : Controller
     public async Task<IActionResult> Delete(int id)
     {
         await _service.DeleteAsync(id);
+        return RedirectToAction("Index");
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Edit(Inventory inventory)
+    {
+        await _service.UpdateAsync(inventory);
         return RedirectToAction("Index");
     }
 }

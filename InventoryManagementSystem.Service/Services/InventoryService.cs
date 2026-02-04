@@ -16,6 +16,16 @@ public class InventoryService : IInventoryService
     public async Task<List<Inventory>> GetAllAsync()
         => await _repository.GetAllAsync();
 
+    public async Task<Inventory> GetByIdAsync(int id)
+    {
+        var inventory = await _repository.GetByIdAsync(id);
+        if (inventory==null)
+        {
+            throw new Exception("Product not found");
+        }
+        return inventory;
+    }
+
     public async Task AddAsync(Inventory inventory)
     {
         if (inventory.Quantity < 0)

@@ -18,6 +18,11 @@ public class InventoryRepository : IInventoryRepository
     {
         return await _context.Inventories.ToListAsync();
     }
+
+    public async Task<Inventory> GetByIdAsync(int id)
+    {
+        return await _context.Inventories.FirstOrDefaultAsync(i=>i.Id==id);
+    }
  
     public async Task AddAsync(Inventory inventory)
     {
